@@ -3,10 +3,11 @@
 import { Suspense, useEffect, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { ArrowLeftRight, BarChart3, CalendarRange, ChevronRight, LayoutDashboard, MoreHorizontal, Settings, Tags, Upload, Wallet } from 'lucide-react'
+import { ArrowLeftRight, BarChart3, CalendarRange, ChevronRight, LayoutDashboard, LogOut, MoreHorizontal, Settings, Tags, Upload, Wallet } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
 import { DataProvider } from '../hooks/useData'
 import { UIProvider } from '../hooks/useUI'
+import { supabase } from '../lib/supabase'
 import TransactionModal from './TransactionModal'
 import QuickActions from './QuickActions'
 import { InstallBanner } from './PwaUi'
@@ -30,6 +31,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const router = useRouter()
   const [open, setOpen] = useState(false)
+  const [loggingOut, setLoggingOut] = useState(false)
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
@@ -53,7 +55,24 @@ export default function AppShell({ children }: { children: ReactNode }) {
               <Link key={href} href={href} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium ${active(href) ? 'bg-brand/10 text-brand' : 'text-muted hover:bg-line/50'}`}><I size={18} />{label}</Link>
             ))}
           </nav>
-          <p className="truncate text-sm text-muted">{name}</p>
+          <div className="flex items-center gap-2 border-t border-line pt-4">
+            <p className="min-w-0 flex-1 truncate text-sm text-muted" title={name}>{name}</p>
+            <button
+              type="button"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted transition hover:bg-line/50 hover:text-exp focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60"
+              disabled={loggingOut}
+              onClick={async () => {
+                setLoggingOut(true)
+                await supabase.auth.signOut()
+                router.replace('/entrar')
+                router.refresh()
+              }}
+              aria-label="Sair da conta"
+              title="Sair da conta"
+            >
+              <LogOut size={18} />
+            </button>
+          </div>
         </aside>
         <main className="mx-auto max-w-6xl px-4 pb-28 pt-6 md:px-8 md:pb-10"><InstallBanner />{children}</main>
 

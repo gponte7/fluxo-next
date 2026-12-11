@@ -23,7 +23,7 @@ export default function manifest(): MetadataRoute.Manifest {
     shortcuts: [
       { name: 'Nova movimentação', short_name: 'Nova', url: '/?nova=1', icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
       { name: 'Movimentações', short_name: 'Lançamentos', url: '/movimentacoes', icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
-      { name: 'Relatórios', short_name: 'Relatórios', url: '/relatorios', icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
+      { name: 'Planejamento', short_name: 'Planejar', url: '/planejamento', icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
     ],
   }
 }

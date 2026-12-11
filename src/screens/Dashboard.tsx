@@ -15,12 +15,13 @@ export default function Dashboard() {
   const now = new Date()
   const [year, setYear] = useState(now.getFullYear())
   const [month, setMonth] = useState(now.getMonth())
-  const { txs, status, retry } = useYear(year)
+  const { txs, planned, status, retry } = useYear(year)
   const { cats, catsStatus } = useData()
   const { newTx } = useUI()
   const C = useColors()
   const list = useMemo(() => txs.filter((t) => +t.date.slice(5, 7) - 1 === month), [txs, month])
   const series = useMemo(() => monthly(txs), [txs])
+  const plan = useMemo(() => { const l = planned.filter((t) => +t.date.slice(5, 7) - 1 === month); return { n: l.length, fatura: l.filter((t) => t.card_id).reduce((a, t) => a + t.amount, 0), saldo: sum(l, 'entrada') - sum(l, 'saida') } }, [planned, month])
   const ent = sum(list, 'entrada'), sai = sum(list, 'saida'), total = ent + sai
   const fontes = useMemo(() => byCategory(list, 'entrada', cats), [list, cats])
   const gastos = useMemo(() => byCategory(list, 'saida', cats), [list, cats])
@@ -42,6 +43,12 @@ export default function Dashboard() {
             <Stat label="Saídas" value={brl(sai)} tone="exp" />
             <Stat label="Movimentações" value={String(list.length)} hint={`${MESES[month]} de ${year}`} />
           </div>
+          {plan.n > 0 && (
+            <div className="grid grid-cols-2 gap-3">
+              <Stat label="Ainda previsto no mês" value={brl(plan.saldo)} tone={plan.saldo < 0 ? 'exp' : 'inc'} hint="Entradas menos saídas que ainda vão acontecer" />
+              <Stat label="Fatura do cartão em aberto" value={brl(plan.fatura)} tone={plan.fatura ? 'exp' : undefined} hint="Só sai do saldo quando for paga" />
+            </div>
+          )}
           {!list.length ? <EmptyState text="Você ainda não possui movimentações neste mês." onAdd={() => newTx()} /> : (
             <>
               <div className="grid gap-4 lg:grid-cols-3">

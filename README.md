@@ -1,19 +1,3 @@
-# Fluxo
-
-App de organização financeira pessoal para registrar entradas e gastos, acompanhar o saldo e visualizar a evolução em gráficos. Funciona como **PWA**: dá para instalar no celular e usar como um app.
-
-🔗 **Demo:** https://fluxo-next-omega.vercel.app
-
-### Destaques
-- Autenticação e dados por usuário com **Supabase Auth + Row Level Security**
-- Rotas protegidas **no servidor** (Next.js App Router)
-- **PWA instalável**, com tela offline e aviso de nova versão
-- Privacidade: dados financeiros **nunca** ficam em cache no aparelho
-- Formulários validados com **React Hook Form + Zod**
-
-> Projeto pessoal de estudo. Não é consultoria financeira.
-
----
 # Fluxo — organização financeira pessoal (Next.js + PWA)
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind 3 · Supabase (Auth + Postgres + RLS) · React Hook Form + Zod · Recharts · Lucide.
@@ -35,6 +19,16 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind 3 · Supabase (Aut
 3. Em `.env.local` adicione `DEV_ORIGINS=192.168.0.10` e reinicie o `npm run dev` (sem isso o Next 16 bloqueia os arquivos e a tela fica sem funcionar).
 4. No celular, abra `http://192.168.0.10:3000`.
 5. Para testar **instalação, offline e atualização do PWA** é preciso HTTPS: use um túnel (`npx cloudflared tunnel --url http://localhost:3000`) ou a depuração USB do Chrome com redirecionamento de porta, e rode `npm run build && npm start` (o service worker só existe em produção).
+
+## Planejamento (contas fixas, cartão e projeção)
+Aba **Planejamento** (barra de baixo no celular), com três partes:
+- **Projeção:** escolha o mês (abre no próximo) e veja saldo no início, entradas e saídas previstas, faturas e saldo no fim, com aviso se o saldo ficar negativo. Cada item pode ser confirmado com "Paguei/Recebi".
+- **Fixos:** salário, entradas e contas que se repetem. Ao salvar, os próximos 12 meses são gerados como *previstos* (e renovados ao abrir a aba).
+- **Cartões:** cadastre o cartão (dia de fechamento e vencimento). Compras no tipo **Crédito** caem na fatura certa (compra depois do fechamento vai para a seguinte; parcelas, uma por fatura) e só saem do saldo quando você toca em **Pagar** na fatura.
+
+Regras: telas antigas (Dashboard, Movimentações, Anual, Relatórios) continuam mostrando só o que foi **pago**; previstos aparecem no Planejamento e no Dashboard ("Ainda previsto no mês" e "Fatura em aberto"). O saldo projetado parte do **saldo informado** na primeira vez em Planejamento.
+
+**Banco:** quem já usa o Fluxo roda `supabase/migration_planejamento.sql` **uma vez** (os lançamentos existentes viram "pago"). Banco novo usa só o `schema.sql`.
 
 ## O que mudou em relação à versão Vite
 - Rotas protegidas **no servidor** (`src/proxy.ts`): quem não está logado nem chega a ver a tela. O RLS continua sendo a garantia final.

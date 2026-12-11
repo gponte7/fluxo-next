@@ -43,7 +43,7 @@ export default function ImportPage() {
   // Lançamentos que já existem (mesma data, tipo e valor), vindos de importação anterior em outro formato ou digitados à mão.
   const existing = useMemo(() => {
     const ext = new Set(parsed.map((p) => p.ext)); const m = new Map<string, number>()
-    Object.values(years).forEach((y) => y.txs.forEach((t) => { if (t.external_id && ext.has(t.external_id)) return; const k = `${t.date}|${t.type}|${t.amount.toFixed(2)}`; m.set(k, (m.get(k) ?? 0) + 1) }))
+    Object.values(years).forEach((y) => y.txs.forEach((t) => { if (t.status !== 'pago' || (t.external_id && ext.has(t.external_id))) return; const k = `${t.date}|${t.type}|${t.amount.toFixed(2)}`; m.set(k, (m.get(k) ?? 0) + 1) }))
     return m
   }, [years, parsed])
   const rows = useMemo(() => { const left = new Map(existing); return parsed.map((p) => {

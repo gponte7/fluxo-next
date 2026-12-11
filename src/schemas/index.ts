@@ -1,13 +1,35 @@
 import { z } from 'zod'
 export const txSchema = z.object({
-  type: z.enum(['entrada', 'saida']),
+  kind: z.enum(['entrada', 'saida', 'credito']),
   amount: z.number({ invalid_type_error: 'Informe o valor' }).positive('O valor deve ser maior que zero').max(999_999_999, 'Valor muito alto'),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Informe uma data válida'),
   category_id: z.string().uuid('Escolha uma categoria'),
   description: z.string().trim().max(80, 'Máximo de 80 caracteres').optional(),
   note: z.string().trim().max(300, 'Máximo de 300 caracteres').optional(),
-})
+  planned: z.boolean(),
+  card_id: z.string().optional(),
+  installments: z.number({ invalid_type_error: 'Informe as parcelas' }).int('Use um número inteiro').min(1, 'Mínimo 1').max(60, 'Máximo 60').optional(),
+}).superRefine((v, ctx) => { if (v.kind === 'credito' && !v.card_id) ctx.addIssue({ code: 'custom', path: ['card_id'], message: 'Escolha o cartão' }) })
 export type TxForm = z.infer<typeof txSchema>
+
+export const ruleSchema = z.object({
+  type: z.enum(['entrada', 'saida']),
+  description: z.string().trim().min(1, 'Informe um nome').max(80, 'Máximo de 80 caracteres'),
+  amount: z.number({ invalid_type_error: 'Informe o valor' }).positive('O valor deve ser maior que zero').max(999_999_999),
+  category_id: z.string().uuid('Escolha uma categoria'),
+  day_of_month: z.number({ invalid_type_error: 'Informe o dia' }).int().min(1, 'Dia de 1 a 31').max(31, 'Dia de 1 a 31'),
+  start_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Informe uma data válida'),
+  end_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().or(z.literal('')),
+})
+export type RuleForm = z.infer<typeof ruleSchema>
+
+export const cardSchema = z.object({
+  name: z.string().trim().min(1, 'Informe o nome').max(40, 'Máximo de 40 caracteres'),
+  closing_day: z.number({ invalid_type_error: 'Informe o dia' }).int().min(1, 'Dia de 1 a 31').max(31, 'Dia de 1 a 31'),
+  due_day: z.number({ invalid_type_error: 'Informe o dia' }).int().min(1, 'Dia de 1 a 31').max(31, 'Dia de 1 a 31'),
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Cor inválida'),
+})
+export type CardForm = z.infer<typeof cardSchema>
 const email = z.string().trim().email('E-mail inválido')
 const senha = z.string().min(8, 'Use pelo menos 8 caracteres')
 export const loginSchema = z.object({ email, password: z.string().min(1, 'Informe a senha') })

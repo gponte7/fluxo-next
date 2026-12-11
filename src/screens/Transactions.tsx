@@ -12,7 +12,7 @@ import type { Tx } from '../types'
 export default function Transactions() {
   const now = new Date()
   const sp = useSearchParams()
-  const [year, setYear] = useState(+(sp.get('ano') ?? now.getFullYear()))
+  const [year, setYear] = useState(Math.min(+(sp.get('ano') ?? now.getFullYear()), now.getFullYear()))
   const [month, setMonth] = useState(sp.has('mes') ? +(sp.get('mes') as string) : now.getMonth())
   const [type, setType] = useState('')
   const [cat, setCat] = useState('')

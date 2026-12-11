@@ -34,8 +34,8 @@ export const Stat = ({ label, value, tone, hint }: { label: string; value: strin
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h1 className="font-display text-2xl font-bold sm:text-3xl">{title}</h1><div className="flex flex-wrap items-center gap-2">{children}</div></div>
 }
-export function YearSelect({ value, onChange }: { value: number; onChange: (y: number) => void }) {
-  return <select aria-label="Ano" className="input !w-auto" value={value} onChange={(e) => onChange(+e.target.value)}>{yearOptions().map((y) => <option key={y}>{y}</option>)}</select>
+export function YearSelect({ value, onChange, allowFuture = false }: { value: number; onChange: (y: number) => void; allowFuture?: boolean }) {
+  return <select aria-label="Ano" className="input !w-auto" value={value} onChange={(e) => onChange(+e.target.value)}>{yearOptions(allowFuture).map((y) => <option key={y}>{y}</option>)}</select>
 }
 export function MonthSelect({ value, onChange, all }: { value: number; onChange: (m: number) => void; all?: boolean }) {
   return (
