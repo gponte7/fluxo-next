@@ -16,6 +16,10 @@ import { PageHeader } from '../components/ui'
 import { InstallCard } from '../components/PwaUi'
 import { friendly } from '../utils/format'
 
+function Sec({ title, children }: { title: string; children: React.ReactNode }) {
+  return <section className="card"><h2 className="mb-3 font-display text-lg font-bold">{title}</h2>{children}</section>
+}
+
 export default function Settings() {
   const { user, name } = useAuth()
   const { pref, setPref } = useTheme()
@@ -36,7 +40,6 @@ export default function Settings() {
     try { const n = await removeAll(scope); toast(`${n} movimentações apagadas.`); setWord('') } catch (e) { toast(friendly(e), 'erro') } finally { setBusy(false) }
   }
   const themes: { v: ThemePref; label: string; icon: typeof Sun }[] = [{ v: 'sistema', label: 'Automático', icon: Monitor }, { v: 'claro', label: 'Claro', icon: Sun }, { v: 'escuro', label: 'Escuro', icon: Moon }]
-  const Sec = ({ title, children }: { title: string; children: React.ReactNode }) => <section className="card"><h2 className="mb-3 font-display text-lg font-bold">{title}</h2>{children}</section>
   return (
     <>
       <PageHeader title="Configurações" />

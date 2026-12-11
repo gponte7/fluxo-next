@@ -32,8 +32,8 @@ export default function Cards() {
     <div className="space-y-4">
       <form onSubmit={submit} className="card grid items-end gap-3 sm:grid-cols-[1fr_6rem_6rem_auto_auto]" noValidate>
         <div><label className="label" htmlFor="cn">{editing ? 'Editar cartão' : 'Novo cartão'}</label><input id="cn" className="input" placeholder="Ex.: Nubank" {...register('name')} />{errors.name && <p className="err">{errors.name.message}</p>}</div>
-        <div><label className="label" htmlFor="cc">Fecha dia</label><input id="cc" type="number" min={1} max={31} className="input" {...register('closing_day', { valueAsNumber: true })} />{errors.closing_day && <p className="err">{errors.closing_day.message}</p>}</div>
-        <div><label className="label" htmlFor="cd">Vence dia</label><input id="cd" type="number" min={1} max={31} className="input" {...register('due_day', { valueAsNumber: true })} />{errors.due_day && <p className="err">{errors.due_day.message}</p>}</div>
+        <div><label className="label" htmlFor="cc">Fecha dia (1 a 31)</label><input id="cc" type="number" inputMode="numeric" min={1} max={31} step={1} className="input" {...register('closing_day', { valueAsNumber: true })} />{errors.closing_day && <p className="err">{errors.closing_day.message}</p>}</div>
+        <div><label className="label" htmlFor="cd">Vence dia (1 a 31)</label><input id="cd" type="number" inputMode="numeric" min={1} max={31} step={1} className="input" {...register('due_day', { valueAsNumber: true })} />{errors.due_day && <p className="err">{errors.due_day.message}</p>}</div>
         <input type="color" aria-label="Cor" className="h-11 w-14 cursor-pointer rounded-xl border border-line bg-surface p-1" {...register('color')} />
         <div className="flex gap-2"><button className="btn-primary" disabled={isSubmitting}>{editing ? 'Salvar' : 'Adicionar'}</button>{editing && <button type="button" className="btn-ghost" onClick={() => { setEditing(null); reset({ name: '', closing_day: 5, due_day: 12, color: '#475569' }) }}>Cancelar</button>}</div>
       </form>

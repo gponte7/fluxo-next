@@ -20,6 +20,7 @@ const main = [
   { href: '/visao-anual', label: 'Visão Anual', short: 'Anual', icon: CalendarRange },
 ]
 const more = [
+  { href: '/planejamento', label: 'Planejamento', desc: 'Projete seu saldo e acompanhe pagamentos previstos', icon: CalendarRange },
   { href: '/importar', label: 'Importar extrato', desc: 'Traga lançamentos de um arquivo OFX ou CSV', icon: Upload },
   { href: '/categorias', label: 'Categorias', desc: 'Crie e edite suas categorias', icon: Tags },
   { href: '/configuracoes', label: 'Configurações', desc: 'Conta, tema, instalação e dados', icon: Settings },
