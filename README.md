@@ -1,3 +1,21 @@
+# Fluxo
+
+App de organização financeira pessoal para registrar entradas e gastos, acompanhar o saldo e visualizar a evolução em gráficos. Funciona como **PWA**: dá para instalar no celular e usar como um app.
+
+🔗 **Demo:** https://fluxo-next-omega.vercel.app
+
+![Fluxo - tela principal](./public/screenshots/dashboard.png)
+
+### Destaques
+- Autenticação e dados por usuário com **Supabase Auth + Row Level Security**
+- Rotas protegidas **no servidor** (Next.js App Router)
+- **PWA instalável**, com tela offline e aviso de nova versão
+- Privacidade: dados financeiros **nunca** ficam em cache no aparelho
+- Formulários validados com **React Hook Form + Zod**
+
+> Projeto pessoal de estudo. Não é consultoria financeira.
+
+---
 # Fluxo — organização financeira pessoal (Next.js + PWA)
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind 3 · Supabase (Auth + Postgres + RLS) · React Hook Form + Zod · Recharts · Lucide.
