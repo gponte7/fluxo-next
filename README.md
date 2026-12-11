@@ -4,8 +4,6 @@ App de organização financeira pessoal para registrar entradas e gastos, acompa
 
 🔗 **Demo:** https://fluxo-next-omega.vercel.app
 
-![Fluxo - tela principal](./public/screenshots/dashboard.png)
-
 ### Destaques
 - Autenticação e dados por usuário com **Supabase Auth + Row Level Security**
 - Rotas protegidas **no servidor** (Next.js App Router)
